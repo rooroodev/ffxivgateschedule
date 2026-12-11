@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "FFXIV GATE Schedule",
+  "short_name": "GATE Schedule",
+  "description": "Displays the current and upcoming Golden Saucer GATEs for Final Fantasy XIV.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c1604",
+  "theme_color": "#96ff96",
+  "categories": ["games", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

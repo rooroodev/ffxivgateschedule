@@ -418,6 +418,32 @@
     } catch (e) { /* ignore */ }
   }
 
+  // "Install app" entry: only shown when the browser offers to install the page
+  // (Chrome / Edge / Android). iPhone/iPad use Share > Add to Home Screen instead.
+  let installEvent = null;
+  function buildInstallOption() {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'options-link install-btn';
+    btn.textContent = 'Install app';
+    btn.hidden = true;
+    $filterList.appendChild(btn);
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();          // keep the browser's own mini-bar out of the way
+      installEvent = e;
+      btn.hidden = false;
+    });
+    window.addEventListener('appinstalled', () => { installEvent = null; btn.hidden = true; });
+    btn.addEventListener('click', async () => {
+      if (!installEvent) return;
+      const ev = installEvent;
+      installEvent = null;
+      btn.hidden = true;
+      try { await ev.prompt(); await ev.userChoice; } catch (err) { /* ignore */ }
+    });
+  }
+
   function buildNotifyOption() {
     const divider = document.createElement('div');
     divider.className = 'divider';
@@ -456,6 +482,7 @@
     }
     label.append(cb, document.createTextNode('Notify when entry opens'));
     $filterList.append(label, note);
+    buildInstallOption();
 
     const link = document.createElement('a');
     link.className = 'options-link';

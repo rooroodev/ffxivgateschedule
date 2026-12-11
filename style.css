@@ -122,6 +122,15 @@ h1 {
   text-decoration: none;
 }
 .filter-list .options-link:hover { text-decoration: underline; }
+.filter-list .install-btn {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.filter-list .install-btn[hidden] { display: none; }
 
 /* Pinned current GATE */
 .current {
